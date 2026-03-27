@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eraps Project — Automatización para Negocios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Floating Geometric Shapes -->
+    <div class="geometric-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Neural Network Lines -->
+    <div class="neural-lines">
+        <div class="neural-line"></div>
+        <div class="neural-line"></div>
+        <div class="neural-line"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass">
+        <nav>
+            <a href="#home" class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00ff41"/>
+                            <stop offset="50%" style="stop-color:#39ff14"/>
+                            <stop offset="100%" style="stop-color:#0d9900"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="30" r="8" fill="url(#logoGradient)" opacity="0.8">
+                        <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="30" cy="60" r="6" fill="url(#logoGradient)" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="70" cy="65" r="7" fill="url(#logoGradient)" opacity="0.7">
+                        <animate attributeName="opacity" values="0.7;1;0.7" dur="1.8s" repeatCount="indefinite"/>
+                    </circle>
+                    <line x1="50" y1="30" x2="30" y2="60" stroke="url(#logoGradient)" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="50" y1="30" x2="70" y2="65" stroke="url(#logoGradient)" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.2s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="30" y1="60" x2="70" y2="65" stroke="url(#logoGradient)" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+                    </line>
+                </svg>
+                ERAPS PROJECT
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Servicios</a></li>
+                <li><a href="#showcase">Soluciones</a></li>
+                <li><a href="#timeline">Cómo Funciona</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </nav>
+        <div class="mobile-nav">
+            <a href="#features">Servicios</a>
+            <a href="#showcase">Soluciones</a>
+            <a href="#timeline">Cómo Funciona</a>
+            <a href="#contact">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-subtitle">Automatización Inteligente para Negocios</div>
+            <h1>TU NEGOCIO TRABAJANDO SOLO, MIENTRAS TÚ DESCANSAS</h1>
+
+            <div class="hero-description">
+                <p>Automatizamos las tareas repetitivas de tu negocio para que dediques tu tiempo a lo que realmente importa. Sin complicaciones, sin conocimientos técnicos, listo en días.</p>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">24/7</span>
+                    <span class="hero-stat-label">Tu negocio activo</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">-80%</span>
+                    <span class="hero-stat-label">Tareas manuales</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3 días</span>
+                    <span class="hero-stat-label">Tiempo de entrega</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">+100</span>
+                    <span class="hero-stat-label">Clientes atendidos</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://wa.me/523171290962?text=Hola,%20quiero%20automatizar%20mi%20negocio" target="_blank" class="cta-button">QUIERO AHORRAR TIEMPO</a>
+                <a href="#features" class="cta-button secondary">Ver cómo funciona</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">LO QUE HACEMOS POR TI</h2>
+            <div class="diagonal-grid">
+                <div class="feature-row">
+                    <div class="feature-content glass">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Atiende clientes sin estar presente</h3>
+                        <p>Tu negocio responde mensajes, agenda citas y resuelve dudas a cualquier hora, incluso cuando estás durmiendo. Sin contratar personal extra.</p>
+                    </div>
+                    <div class="feature-visual glass feature-visual-1"></div>
+                </div>
+
+                <div class="feature-row">
+                    <div class="feature-content glass">
+                        <div class="feature-icon">📍</div>
+                        <h3>Encuentra nuevos clientes en automático</h3>
+                        <p>Identificamos negocios y personas que necesitan lo que vendes y les enviamos el mensaje correcto en el momento correcto. Tú solo cierras los tratos.</p>
+                    </div>
+                    <div class="feature-visual glass feature-visual-2"></div>
+                </div>
+
+                <div class="feature-row">
+                    <div class="feature-content glass">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Nunca pierdas un prospecto interesado</h3>
+                        <p>Sistema de seguimiento automático que recuerda, insiste y convierte a tus prospectos en clientes, sin que tengas que hacerlo manualmente.</p>
+                    </div>
+                    <div class="feature-visual glass feature-visual-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soluciones -->
+    <section class="showcase" id="showcase">
+        <h2 class="section-title">¿QUÉ NECESITA TU NEGOCIO?</h2>
+        <p class="section-subtitle">Soluciones simples para el día a día — y también avanzadas si las necesitas</p>
+        <div class="hexagon-container">
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">💬</div>
+                    <h4>Chatbot WhatsApp</h4>
+                    <p>Atención automática 24/7</p>
+                </div>
+            </div>
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">📅</div>
+                    <h4>Agenda de Citas</h4>
+                    <p>Sin llamadas ni coordinación</p>
+                </div>
+            </div>
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">📍</div>
+                    <h4>Nuevos Clientes</h4>
+                    <p>Captación automática</p>
+                </div>
+            </div>
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">🔄</div>
+                    <h4>Seguimiento</h4>
+                    <p>Sin perder prospectos</p>
+                </div>
+            </div>
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">📊</div>
+                    <h4>Reportes</h4>
+                    <p>Datos sin esfuerzo</p>
+                </div>
+            </div>
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">⚙️</div>
+                    <h4>A Medida</h4>
+                    <p>Tu proceso específico</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona -->
+    <section class="timeline" id="timeline">
+        <h2 class="section-title">ASÍ DE SIMPLE</h2>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">01</div>
+                    <h4>Nos cuentas tu problema</h4>
+                    <p>Una llamada de 30 minutos para entender qué tarea te consume más tiempo o te hace perder clientes.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">02</div>
+                    <h4>Diseñamos tu solución</h4>
+                    <p>Creamos la automatización exacta para tu negocio. Sin código complicado ni sistemas difíciles de usar.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">03</div>
+                    <h4>Lo implementamos en días</h4>
+                    <p>En 3 a 7 días tienes todo funcionando. Te entregamos, te explicamos y te dejamos operando.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">04</div>
+                    <h4>Tu negocio trabaja solo</h4>
+                    <p>Soporte continuo incluido. Si algo cambia o quieres mejorar, estamos disponibles para ti.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info glass">
+                <h3>¿LISTO PARA CRECER?</h3>
+                <p>No necesitas saber de tecnología. Solo cuéntanos qué parte de tu negocio te consume más tiempo o te hace perder dinero — nosotros lo resolvemos.</p>
+                <p>Respondemos en menos de 24 horas.</p>
+
+                <div class="social-links">
+                    <a href="https://wa.me/523171290962" target="_blank" class="glass" title="WhatsApp">💬</a>
+                    <a href="mailto:eraps.project@gmail.com" class="glass" title="Email">✉️</a>
+                </div>
+            </div>
+
+            <div class="contact-form glass">
+                <div class="form-group">
+                    <input type="text" id="form-name" placeholder="Nombre / Empresa" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="form-phone" placeholder="WhatsApp / Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="form-message" rows="5" placeholder="¿Qué proceso quieres automatizar? (Si no sabes por dónde empezar, también podemos ayudarte)" required></textarea>
+                </div>
+                <button type="button" class="submit-btn" id="whatsapp-btn">ENVIAR POR WHATSAPP</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#features">Servicios</a>
+                <a href="#showcase">Soluciones</a>
+                <a href="#timeline">Cómo Funciona</a>
+                <a href="#contact">Contacto</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 Eraps Project. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
