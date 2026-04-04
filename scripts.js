@@ -1,77 +1,5 @@
 // Eraps Project — Landing Page Scripts
 
-// ─── Matrix Rain ───────────────────────────────────────────────────────────
-const canvas = document.getElementById('matrix-canvas');
-const ctx = canvas.getContext('2d');
-
-const fontSize = 15;
-const chars = '0101001101001010111000110100101001110101000110100101アイウエカキクケサシスセタチツ';
-
-let cols, drops, trailLength;
-
-function initMatrix() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
-    cols = Math.floor(canvas.width / fontSize);
-    trailLength = Math.floor(canvas.height / fontSize * 0.6);
-    drops = Array.from({ length: cols }, () => ({
-        y: Math.floor(Math.random() * -canvas.height / fontSize),
-        speed: 0.3 + Math.random() * 0.5,
-        trail: Math.floor(trailLength * 0.4 + Math.random() * trailLength * 0.6)
-    }));
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-}
-
-function drawMatrix() {
-    // Fade previous frame
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.font = `${fontSize}px monospace`;
-
-    drops.forEach((drop, i) => {
-        const x = i * fontSize;
-        const headY = Math.floor(drop.y);
-
-        // Draw trail characters (fading green)
-        for (let t = 1; t <= drop.trail; t++) {
-            const ty = headY - t;
-            if (ty < 0) continue;
-            const alpha = 1 - t / drop.trail;
-            const green = Math.floor(80 + 175 * alpha);
-            ctx.fillStyle = `rgba(0, ${green}, 20, ${alpha * 0.9})`;
-            ctx.fillText(
-                chars[Math.floor(Math.random() * chars.length)],
-                x, ty * fontSize
-            );
-        }
-
-        // Draw head character — bright white/light green
-        if (headY >= 0 && headY * fontSize < canvas.height) {
-            ctx.fillStyle = Math.random() > 0.1 ? '#ccffcc' : '#ffffff';
-            ctx.fillText(
-                chars[Math.floor(Math.random() * chars.length)],
-                x, headY * fontSize
-            );
-        }
-
-        // Advance drop
-        drop.y += drop.speed;
-
-        // Reset when off screen
-        if (headY * fontSize > canvas.height + drop.trail * fontSize) {
-            drop.y = Math.floor(Math.random() * -30);
-            drop.speed = 0.3 + Math.random() * 0.5;
-            drop.trail = Math.floor(trailLength * 0.4 + Math.random() * trailLength * 0.6);
-        }
-    });
-}
-
-initMatrix();
-window.addEventListener('resize', initMatrix);
-setInterval(drawMatrix, 40);
-
 // ─── Mobile Menu ───────────────────────────────────────────────────────────
 const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
 const mobileNav = document.querySelector('.mobile-nav');
@@ -104,16 +32,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// ─── Header scroll effect ──────────────────────────────────────────────────
-window.addEventListener('scroll', () => {
-    const header = document.querySelector('header');
-    header.classList.toggle('scrolled', window.pageYOffset > 50);
-});
+// ─── Scroll handlers (unificados con rAF + passive) ───────────────────────
+const header = document.querySelector('header');
+const shapes = document.querySelectorAll('.shape');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
 
-// ─── Active nav highlight ──────────────────────────────────────────────────
 function updateActiveMenuItem() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
     let currentSection = '';
     const scrollPos = window.pageYOffset + 120;
     sections.forEach(section => {
@@ -126,18 +51,23 @@ function updateActiveMenuItem() {
         if (link.getAttribute('href') === `#${currentSection}`) link.classList.add('active');
     });
 }
-window.addEventListener('scroll', updateActiveMenuItem);
-window.addEventListener('load', updateActiveMenuItem);
 
-// ─── Parallax shapes ───────────────────────────────────────────────────────
+let ticking = false;
 window.addEventListener('scroll', () => {
-    const shapes = document.querySelectorAll('.shape');
-    const scrolled = window.pageYOffset;
-    shapes.forEach((shape, i) => {
-        const speed = (i + 1) * 0.25;
-        shape.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.08}deg)`;
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+        const scrolled = window.pageYOffset;
+        header.classList.toggle('scrolled', scrolled > 50);
+        shapes.forEach((shape, i) => {
+            shape.style.transform = `translateY(${scrolled * (i + 1) * 0.25}px) rotate(${scrolled * 0.08}deg)`;
+        });
+        updateActiveMenuItem();
+        ticking = false;
     });
-});
+}, { passive: true });
+
+window.addEventListener('load', updateActiveMenuItem);
 
 // ─── Scroll animations ─────────────────────────────────────────────────────
 const observer = new IntersectionObserver(entries => {

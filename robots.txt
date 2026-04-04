@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eraps-project.vercel.app/sitemap.xml
