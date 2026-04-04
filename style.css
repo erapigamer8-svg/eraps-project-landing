@@ -5,7 +5,7 @@
     src: url('inter-var.woff2') format('woff2');
     font-weight: 100 900;
     font-style: normal;
-    font-display: optional;
+    font-display: swap;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -34,7 +34,7 @@ body::before {
 
 /* Geometric shapes — muy sutiles en tema claro */
 .geometric-shapes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; pointer-events: none; }
-.shape { position: absolute; border: 1px solid rgba(212,160,23,0.08); animation: floatShape 20s linear infinite; }
+.shape { position: absolute; border: 1px solid rgba(212,160,23,0.08); animation: floatShape 20s linear infinite; will-change: transform; }
 .shape:nth-child(1) { width: 100px; height: 100px; left: 10%; animation-delay: 0s; }
 .shape:nth-child(2) { width: 60px; height: 60px; left: 70%; animation-delay: -5s; border-radius: 50%; }
 .shape:nth-child(3) { width: 80px; height: 80px; left: 30%; animation-delay: -10s; transform: rotate(45deg); }
@@ -124,10 +124,10 @@ nav { display: flex; justify-content: space-between; align-items: center; }
 .mobile-nav a:hover { background: rgba(212,160,23,0.08); color: #111827; }
 
 /* Hero */
-.hero { display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; min-height: 100vh; }
+.hero { display: flex; align-items: flex-start; justify-content: center; text-align: center; position: relative; overflow: hidden; min-height: 100vh; }
 .hero-content {
-    max-width: 1000px; padding: 80px 40px; margin-top: 120px;
-    animation: heroAppear 2.5s ease-out;
+    max-width: 1000px; padding: 130px 40px 60px; margin-top: 0;
+    animation: heroAppear 1.2s ease-out;
 }
 @keyframes heroAppear {
     from { opacity: 0; transform: translateY(60px) scale(0.96); }
@@ -135,15 +135,15 @@ nav { display: flex; justify-content: space-between; align-items: center; }
 }
 
 .hero-subtitle {
-    font-size: 0.82rem; color: #d4a017; margin-bottom: 25px;
+    font-size: 0.82rem; color: #9a6f00; margin-bottom: 25px;
     text-transform: uppercase; letter-spacing: 0.4em;
-    opacity: 0; animation: slideInFromLeft 1.2s ease 0.3s forwards;
+    opacity: 0; animation: slideInFromLeft 0.8s ease 0.1s forwards;
     display: inline-block; font-weight: 600; position: relative;
 }
 .hero-subtitle::before, .hero-subtitle::after {
     content: ''; position: absolute; top: 50%;
     width: 40px; height: 1px;
-    background: linear-gradient(90deg, transparent, #d4a017, transparent);
+    background: linear-gradient(90deg, transparent, #9a6f00, transparent);
 }
 .hero-subtitle::before { left: -55px; }
 .hero-subtitle::after { right: -55px; }
@@ -167,7 +167,7 @@ nav { display: flex; justify-content: space-between; align-items: center; }
     50% { color: #1f2937; }
 }
 
-.hero-description { max-width: 680px; margin: 35px auto 45px; opacity: 0; animation: fadeInScale 1.2s ease 0.9s forwards; }
+.hero-description { max-width: 680px; margin: 35px auto 45px; opacity: 0; animation: fadeInScale 0.8s ease 0.4s forwards; }
 .hero-description p { font-size: 1.15rem; color: #6b7280; line-height: 1.7; font-weight: 400; }
 @keyframes fadeInScale {
     from { opacity: 0; transform: scale(0.95); }
@@ -177,7 +177,7 @@ nav { display: flex; justify-content: space-between; align-items: center; }
 .hero-stats {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 20px; margin: 50px auto 45px; max-width: 600px;
-    opacity: 0; animation: slideUpStagger 1.2s ease 1.2s forwards;
+    opacity: 0; animation: slideUpStagger 0.8s ease 0.6s forwards;
 }
 .hero-stat {
     text-align: center; padding: 20px;
@@ -195,7 +195,7 @@ nav { display: flex; justify-content: space-between; align-items: center; }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: buttonSlideUp 1.2s ease 1.5s forwards; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: buttonSlideUp 0.8s ease 0.8s forwards; }
 @keyframes buttonSlideUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -204,7 +204,7 @@ nav { display: flex; justify-content: space-between; align-items: center; }
     display: inline-block; padding: 16px 38px;
     background: linear-gradient(135deg, #d4a017, #b8860b);
     color: #ffffff; text-decoration: none; border-radius: 50px;
-    font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em;
+    font-weight: 700; font-size: 1rem; letter-spacing: 0.04em;
     text-transform: uppercase; transition: all 0.4s ease;
     box-shadow: 0 4px 20px rgba(212,160,23,0.35);
 }
@@ -243,7 +243,7 @@ nav { display: flex; justify-content: space-between; align-items: center; }
 }
 .feature-icon { font-size: 3rem; margin-bottom: 20px; }
 .feature-content h3 { font-size: 1.8rem; margin-bottom: 15px; color: #111827; font-weight: 700; }
-.feature-content p { font-size: 1.05rem; color: #6b7280; line-height: 1.8; }
+.feature-content p { font-size: 1.05rem; color: #4b5563; line-height: 1.8; }
 
 /* Section titles */
 .section-title {
@@ -419,9 +419,8 @@ footer { text-align: center; padding: 50px 20px 35px; border-top: 1px solid rgba
 .cta-mobile-hero { display: none; }
 
 @media (max-width: 768px) {
-    .hero { align-items: flex-start; }
-    .hero-content { margin-top: 0; padding: 110px 18px 40px; }
-    .hero h1 { font-size: clamp(1.7rem, 7vw, 2.6rem); }
+    .hero-content { padding: 110px 18px 40px; }
+    .hero h1 { font-size: clamp(1.7rem, 7vw, 2.6rem); line-height: 1.3; }
     .cta-mobile-hero {
         display: block;
         text-align: center;
@@ -443,3 +442,8 @@ footer { text-align: center; padding: 50px 20px 35px; border-top: 1px solid rgba
     .contact-form { padding: 30px 20px; }
     .testimonios { padding: 80px 20px; }
 }
+
+/* Scroll-reveal initial states — opacity set in CSS so browser knows before JS runs */
+.hexagon { opacity: 0; will-change: transform, opacity; }
+.timeline-content { opacity: 0; will-change: transform, opacity; }
+.hexagon.visible, .timeline-content.visible { opacity: 1; }
