@@ -403,7 +403,7 @@ footer { text-align: center; padding: 50px 20px 35px; border-top: 1px solid rgba
 @media (max-width: 1024px) {
     .feature-row { flex-direction: column !important; gap: 35px; }
     .feature-content { flex: 0; }
-    .feature-visual { height: 220px; width: 100%; }
+    .feature-visual { display: none; }
     .contact-container { grid-template-columns: 1fr; gap: 35px; }
     .timeline-line { left: 28px; }
     .timeline-item, .timeline-item:nth-child(even) { justify-content: flex-start; padding-left: 72px; padding-right: 0; }
